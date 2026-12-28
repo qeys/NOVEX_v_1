@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS ai_query_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    shop_id INT NOT NULL,
+    user_id INT NULL,
+    model VARCHAR(120) NOT NULL,
+    prompt_text MEDIUMTEXT NOT NULL,
+    output_text MEDIUMTEXT NOT NULL,
+    status ENUM('success', 'failed') NOT NULL,
+    latency_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    prompt_tokens INT UNSIGNED NOT NULL DEFAULT 0,
+    completion_tokens INT UNSIGNED NOT NULL DEFAULT 0,
+    cost_usd DECIMAL(14,8) NOT NULL DEFAULT 0.00000000,
+    flagged TINYINT(1) NOT NULL DEFAULT 0,
+    error_message VARCHAR(2000) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY ai_query_shop_created (shop_id, created_at, id),
+    KEY ai_query_shop_status_created (shop_id, status, created_at),
+    KEY ai_query_shop_flagged_created (shop_id, flagged, created_at),
+    KEY ai_query_shop_model_created (shop_id, model, created_at),
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
