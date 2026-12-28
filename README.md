@@ -248,7 +248,7 @@ $env:XISAABIYE_DB_HOST = 'localhost'
 $env:XISAABIYE_DB_NAME = 'xisaabiye'
 $env:XISAABIYE_DB_USER = 'root'
 $env:XISAABIYE_DB_PASS = ''
-```
+````
 
 4. Run the app using the XAMPP PHP runtime so the PDO MySQL extension is loaded:
 
@@ -265,5 +265,6 @@ http://127.0.0.1:8000/index.php
 ## Notes
 
 The application trims DB environment values before connecting, so leading or trailing spaces in host/user/password values are ignored. If MySQL is configured with a password, set the password explicitly; otherwise leave `XISAABIYE_DB_PASS` empty and the app will connect without a password.
-#   N O V E X _ v _ 1  
+#   N O V E X _ v _ 1 
+ 
  
